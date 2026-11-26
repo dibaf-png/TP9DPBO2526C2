@@ -105,6 +105,8 @@ Proses pembaruan data berjalan dalam dua tahap:
 2. Browser menampilkan dialog konfirmasi penghapusan untuk mencegah kesalahan klik.
 3. Setelah dikonfirmasi, form tersembunyi mengirimkan permintaan `POST` (`action=hapus`) ke `index.php`, lalu **Presenter** dan **Model** menghapus record dari database dan memperbarui daftar tampilan.
 
+---
+
 # Dokumentasi
 1. `Kandidat`
 
