@@ -52,7 +52,7 @@ Project/
 ```
 ---
 
-## Struktur Arsitektur MVP
+# Struktur Arsitektur MVP
 Aplikasi ini menerapkan pola **Model-View-Presenter (MVP)** berbasis kontrak (*Interface*) sehingga setiap layer saling terpisah (*decoupled*) dan mudah diuji:
 
 1. **Model (`models/`):**
