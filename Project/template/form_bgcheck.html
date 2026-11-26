@@ -1,0 +1,246 @@
+<!DOCTYPE html> <!-- Deklarasi tipe dokumen HTML5 -->
+<html lang="id"> <!-- Elemen akar HTML dengan bahasa Indonesia -->
+<head> <!-- Bagian kepala dokumen untuk metadata, judul, dan CSS -->
+  <meta charset="utf-8"/> <!-- Set pengkodean karakter UTF-8 -->
+  <meta name="viewport" content="width=device-width,initial-scale=1"/> <!-- Pengaturan tampilan responsif sesuai lebar layar perangkat -->
+  <title>TalentHub — Form Background Check</title> <!-- Judul halaman yang tampil pada tab browser -->
+  <style> /* Awal blok CSS internal untuk styling halaman */
+    :root { /* Definisi variabel warna tema global dan jenis font utama */
+      --outer-bg: #b8a9f8; /* Warna latar belakang luar ungu lembut */
+      --navy: #0b2239; /* Warna biru dongker gelap untuk teks utama dan aksen */
+      --orange: #e26a2c; /* Warna oranye untuk tombol aksi utama */
+      --orange-hover: #c8561b; /* Warna oranye lebih gelap saat tombol diarahkan kursor */
+      --teal: #5299a8; /* Warna biru kehijauan untuk efek fokus input */
+      --ice-light: #f2fafc; /* Warna latar belakang area kerja dalam frame */
+      --card: #ffffff; /* Warna putih bersih untuk kartu dan window bar */
+      --text: #0b2239; /* Warna teks standar dokumen */
+      --muted: #557482; /* Warna teks sekunder atau keterangan redup */
+      --border: #cde4ea; /* Warna garis tepi tipis pada kartu dan kolom input */
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; /* Urutan jenis huruf sans-serif modern */
+    }
+
+    * { /* Reset margin, padding, dan ukuran box model untuk semua elemen */
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { /* Styling tubuh utama halaman */
+      background: var(--outer-bg); /* Terapkan latar belakang ungu lembut */
+      color: var(--text); /* Terapkan warna teks utama */
+      padding: 32px 16px; /* Jarak ruang tepi atas-bawah 32px dan kiri-kanan 16px */
+      min-height: 100vh; /* Tinggi minimal setinggi layar penuh */
+      line-height: 1.5; /* Tinggi spasi antarbaris teks */
+    }
+
+    .window-frame { /* Wadah utama menyerupai jendela aplikasi desktop */
+      max-width: 600px; /* Lebar maksimal frame form */
+      margin: 0 auto; /* Posisikan frame tepat di tengah layar secara horizontal */
+      border-radius: 14px; /* Lengkungan sudut luar jendela */
+      overflow: hidden; /* Potong konten anak yang melewati sudut melengkung */
+      box-shadow: 0 16px 36px rgba(11, 34, 57, 0.22); /* Efek bayangan lembut di bawah frame */
+      border: 1px solid rgba(11, 34, 57, 0.15); /* Garis tepi tipis di sekeliling frame */
+      background: var(--card); /* Warna dasar putih frame */
+    }
+
+    .window-bar { /* Bilah navigasi atas jendela bergaya macOS */
+      background: #ffffff; /* Latar belakang putih pada bilah atas */
+      padding: 10px 16px; /* Ruang dalam bilah atas */
+      border-bottom: 1px solid #e2e8f0; /* Garis pemisah tipis antara bilah atas dan konten */
+      display: flex; /* Gunakan tata letak flexbox */
+      align-items: center; /* Sejajarkan item secara vertikal di tengah */
+      justify-content: space-between; /* Pisahkan titik kontrol di kiri dan tautan kembali di kanan */
+    }
+
+    .dots { /* Wadah tiga titik kontrol jendela */
+      display: flex;
+      gap: 8px; /* Jarak antar titik kontrol */
+    }
+
+    .win-dot { /* Ukuran dan bentuk bulat setiap titik kontrol */
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .back-link { /* Gaya tautan kembali ke daftar background check */
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none; /* Hilangkan garis bawah tautan */
+      font-weight: 600;
+    }
+
+    .back-link:hover { /* Perubahan warna tautan kembali saat disorot kursor */
+      color: var(--navy);
+    }
+
+    .card-body { /* Area kontainer luar form */
+      padding: 28px;
+      background: var(--ice-light);
+    }
+
+    .inner-card { /* Kartu putih pembungkus elemen-elemen form */
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    h1 { /* Gaya judul utama form */
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .sub { /* Gaya subjudul keterangan di bawah judul form */
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 22px 0;
+    }
+
+    form { /* Tata letak grid 2 kolom untuk bidang-bidang input form */
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Bagi form menjadi 2 kolom sama lebar */
+      gap: 16px; /* Jarak antar elemen input */
+    }
+
+    label { /* Gaya label judul setiap kolom input */
+      display: block;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select { /* Gaya seragam untuk input teks, tanggal, dan dropdown select */
+      width: 100%; /* Lebar penuh mengikuti kolom grid */
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus { /* Efek sorotan garis tepi saat input atau dropdown aktif */
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(82, 153, 168, 0.18);
+    }
+
+    .full { /* Kelas utilitas agar elemen melebar penuh melintasi 2 kolom grid */
+      grid-column: 1 / -1;
+    }
+
+    .actions { /* Wadah tombol aksi Batal dan Simpan di bagian bawah form */
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end; /* Posisikan tombol rata kanan */
+      margin-top: 10px;
+      padding-top: 18px;
+      border-top: 1px solid #ebf4f7; /* Garis pemisah tipis di atas tombol */
+    }
+
+    .btn { /* Gaya dasar bersama untuk semua tombol */
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s; /* Animasi transisi warna halus */
+    }
+
+    .btn-primary { /* Gaya tombol utama Simpan Verifikasi (oranye) */
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(226, 106, 44, 0.25);
+    }
+
+    .btn-primary:hover { /* Perubahan warna tombol Simpan saat disorot kursor */
+      background: var(--orange-hover);
+    }
+
+    .btn-muted { /* Gaya tombol sekunder Batal */
+      background: #fff;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-muted:hover { /* Perubahan warna tombol Batal saat disorot kursor */
+      background: var(--ice-light);
+      color: var(--navy);
+    }
+  </style> 
+</head>
+<body> <!-- Awal isi tampilan halaman web -->
+  <div class="window-frame"> <!-- Bingkai utama jendela aplikasi -->
+    <div class="window-bar"> <!-- Bilah atas jendela -->
+      <div class="dots"> <!-- Kelompok tiga ikon titik jendela -->
+        <div class="win-dot" style="background:#ff5f56;"></div> <!-- Titik merah (tutup) -->
+        <div class="win-dot" style="background:#ffbd2e;"></div> <!-- Titik kuning (perkecil) -->
+        <div class="win-dot" style="background:#27c93f;"></div> <!-- Titik hijau (perbesar) -->
+      </div>
+      <a href="index.php?modul=bgcheck" class="back-link">← Kembali ke Background Check</a> <!-- Tautan navigasi kembali ke daftar background check -->
+    </div>
+
+    <div class="card-body"> <!-- Area isi utama di dalam window frame -->
+      <div class="inner-card"> <!-- Kartu putih pembungkus form -->
+        <h1>{{FORM_TITLE}}</h1> <!-- Placeholder judul dinamis form (Tambah / Ubah) -->
+        <p class="sub">Pilih kandidat yang diperiksa beserta instansi rujukan dan hasil audit.</p> <!-- Keterangan instruksi pengisian form -->
+
+        <form method="post" action="index.php?modul=bgcheck"> <!-- Form pengiriman data background check via metode POST -->
+          <input type="hidden" name="action" value="{{ACTION}}"> <!-- Input tersembunyi penentu aksi (tambah atau ubah) -->
+          <input type="hidden" name="id" value="{{ID}}"> <!-- Input tersembunyi penyimpan ID verifikasi saat mode edit -->
+
+          <div class="full"> <!-- Bidang dropdown pilih kandidat (lebar penuh 2 kolom) -->
+            <label for="id_kandidat">Pilih Kandidat</label> <!-- Label dropdown kandidat -->
+            <select id="id_kandidat" name="id_kandidat" required> <!-- Dropdown relasi Foreign Key ke tabel kandidat -->
+              {{KANDIDAT_OPTIONS}} <!-- Placeholder kumpulan tag <option> kandidat dari Presenter -->
+            </select>
+          </div>
+
+          <div> <!-- Bidang dropdown jenis verifikasi (kolom kiri) -->
+            <label for="jenisVerifikasi">Jenis Verifikasi</label> <!-- Label dropdown jenis verifikasi -->
+            <select id="jenisVerifikasi" name="jenisVerifikasi" required> <!-- Pilihan kategori audit verifikasi -->
+              <option value="Riwayat Kerja" {{SEL_RIWAYAT_KERJA}}>Riwayat Kerja</option> <!-- Opsi verifikasi pengalaman kerja -->
+              <option value="Ijazah Pendidikan" {{SEL_IJAZAH}}>Ijazah Pendidikan</option> <!-- Opsi verifikasi keaslian ijazah -->
+              <option value="SKCK" {{SEL_SKCK}}>SKCK</option> <!-- Opsi verifikasi catatan kepolisian -->
+              <option value="Referensi Atasan" {{SEL_REFERENSI}}>Referensi Atasan</option> <!-- Opsi verifikasi kontak referensi atasan -->
+            </select>
+          </div>
+
+          <div> <!-- Bidang input tanggal pengecekan (kolom kanan) -->
+            <label for="tanggalPengecekan">Tanggal Pengecekan</label> <!-- Label input tanggal -->
+            <input id="tanggalPengecekan" name="tanggalPengecekan" type="date" value="{{TANGGAL_PENGECEKAN}}" required> <!-- Pemilih tanggal (date picker) dengan nilai default/prefill -->
+          </div>
+
+          <div> <!-- Bidang input instansi atau kontak rujukan (kolom kiri) -->
+            <label for="instansiKontak">Instansi / Kontak Rujukan</label> <!-- Label input instansi/kontak -->
+            <input id="instansiKontak" name="instansiKontak" type="text" placeholder="Misal: PT Teknologi Nusantara" value="{{INSTANSI_KONTAK}}" required> <!-- Kotak teks nama instansi atau narasumber -->
+          </div>
+
+          <div> <!-- Bidang dropdown hasil verifikasi (kolom kanan) -->
+            <label for="hasilVerifikasi">Hasil Verifikasi</label> <!-- Label dropdown hasil verifikasi -->
+            <select id="hasilVerifikasi" name="hasilVerifikasi" required> <!-- Pilihan status akhir pengecekan -->
+              <option value="Terverifikasi" {{SEL_TERVERIFIKASI}}>✔ Terverifikasi</option> <!-- Opsi status lulus verifikasi -->
+              <option value="Dalam Proses" {{SEL_DALAM_PROSES}}>⏳ Dalam Proses</option> <!-- Opsi status sedang diperiksa -->
+              <option value="Bermasalah" {{SEL_BERMASALAH}}>⚠ Bermasalah</option> <!-- Opsi status ditemukan kendala -->
+            </select>
+          </div>
+
+          <div class="full actions"> <!-- Area tombol aksi di bagian bawah form (lebar penuh) -->
+            <a href="index.php?modul=bgcheck" class="btn btn-muted">Batal</a> <!-- Tombol batal kembali ke halaman daftar background check -->
+            <button type="submit" class="btn btn-primary">Simpan Verifikasi</button> <!-- Tombol submit untuk mengirim form -->
+          </div>
+        </form> 
+      </div> 
+    </div> 
+  </div> 
+</body> 
+</html> 

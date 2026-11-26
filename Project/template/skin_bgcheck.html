@@ -1,0 +1,382 @@
+<!DOCTYPE html> <!-- Deklarasi tipe dokumen HTML5 -->
+<html lang="id"> <!-- Elemen akar HTML dengan bahasa Indonesia -->
+<head> <!-- Bagian kepala dokumen untuk metadata, judul, dan CSS -->
+  <meta charset="utf-8"/> <!-- Set pengkodean karakter UTF-8 -->
+  <meta name="viewport" content="width=device-width,initial-scale=1"/> <!-- Pengaturan tampilan responsif sesuai lebar layar perangkat -->
+  <title>TalentHub — Background Check</title> <!-- Judul halaman yang tampil pada tab browser -->
+  <style> /* Awal blok CSS internal untuk styling halaman */
+    :root { /* Definisi variabel warna tema global dan jenis font utama */
+      --outer-bg: #b8a9f8; /* Warna latar belakang luar ungu lembut */
+      --navy: #0b2239; /* Warna biru dongker gelap untuk sidebar dan teks utama */
+      --orange: #e26a2c; /* Warna oranye untuk tombol aksi utama */
+      --orange-hover: #c8561b; /* Warna oranye lebih gelap saat tombol diarahkan kursor */
+      --teal: #5299a8; /* Warna biru kehijauan untuk label navigasi */
+      --ice: #d6eff4; /* Warna biru es muda untuk header tabel */
+      --ice-light: #f2fafc; /* Warna biru es sangat terang untuk latar area kerja */
+      --card: #ffffff; /* Warna putih bersih untuk kartu tabel dan window bar */
+      --text: #0b2239; /* Warna teks standar dokumen */
+      --muted: #557482; /* Warna teks sekunder atau keterangan redup */
+      --border: #d5e8ed; /* Warna garis tepi tipis pada tabel dan tombol */
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; /* Urutan jenis huruf sans-serif modern */
+    }
+
+    * { /* Reset margin, padding, dan ukuran box model untuk semua elemen */
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { /* Styling tubuh utama halaman */
+      background: var(--outer-bg); /* Terapkan latar belakang ungu lembut */
+      color: var(--text); /* Terapkan warna teks utama */
+      padding: 24px 18px; /* Jarak ruang tepi atas-bawah 24px dan kiri-kanan 18px */
+      min-height: 100vh; /* Tinggi minimal setinggi layar penuh */
+      line-height: 1.5; /* Tinggi spasi antarbaris teks */
+    }
+
+    .window-frame { /* Bingkai utama menyerupai jendela aplikasi desktop */
+      max-width: 1140px; /* Lebar maksimal frame aplikasi */
+      margin: 0 auto; /* Posisikan frame tepat di tengah layar secara horizontal */
+      border-radius: 14px; /* Lengkungan sudut luar jendela */
+      overflow: hidden; /* Potong konten anak yang melewati sudut melengkung */
+      box-shadow: 0 16px 36px rgba(11, 34, 57, 0.22); /* Efek bayangan lembut di bawah frame */
+      border: 1px solid rgba(11, 34, 57, 0.15); /* Garis tepi tipis di sekeliling frame */
+      background: var(--ice-light); /* Warna dasar area dalam frame */
+    }
+
+    .window-bar { /* Bilah navigasi atas jendela bergaya macOS */
+      background: #ffffff; /* Latar belakang putih pada bilah atas */
+      padding: 10px 16px; /* Ruang dalam bilah atas */
+      border-bottom: 1px solid #e2e8f0; /* Garis pemisah tipis antara bilah atas dan konten */
+      display: flex; /* Gunakan tata letak flexbox */
+      align-items: center; /* Sejajarkan titik kontrol secara vertikal di tengah */
+      gap: 8px; /* Jarak antar titik kontrol */
+    }
+
+    .win-dot { /* Ukuran dan bentuk bulat setiap titik kontrol jendela */
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .app-body { /* Kontainer utama pembagi sidebar kiri dan area kerja kanan */
+      display: flex;
+      min-height: 560px; /* Tinggi minimal area aplikasi */
+      background: var(--ice-light);
+    }
+
+    .sidebar { /* Bilah navigasi samping kiri berwarna Deep Navy */
+      width: 240px; /* Lebar tetap sidebar */
+      background: var(--navy);
+      border-right: 1px solid #173b5e; /* Garis batas kanan sidebar */
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column; /* Susun item menu secara vertikal */
+      gap: 6px; /* Jarak vertikal antar item menu */
+      flex-shrink: 0; /* Cegah sidebar menyusut saat layar menyempit */
+    }
+
+    .brand { /* Area logo dan nama aplikasi di bagian atas sidebar */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 22px 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark { /* Kotak ikon inisial merek berwarna oranye */
+      width: 28px;
+      height: 28px;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .nav-label { /* Label kategori kecil di atas daftar menu sidebar */
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+      font-weight: 700;
+      padding: 8px 12px 4px 12px;
+    }
+
+    .nav-item { /* Gaya tautan item navigasi pada sidebar */
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #9ec5d1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease; /* Transisi halus saat hover */
+    }
+
+    .nav-item:hover { /* Efek sorotan saat kursor diarahkan ke menu sidebar */
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .nav-item.active { /* Gaya penanda menu modul yang sedang aktif dibuka */
+      background: #153759;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .main { /* Area konten utama di sebelah kanan sidebar */
+      flex: 1; /* Ambil seluruh sisa lebar yang tersedia */
+      padding: 30px 34px;
+    }
+
+    .page-header { /* Bagian kepala halaman berisi judul modul dan tombol tambah */
+      display: flex;
+      justify-content: space-between; /* Pisahkan judul di kiri dan tombol aksi di kanan */
+      align-items: center;
+      flex-wrap: wrap; /* Izinkan turun baris pada layar sempit */
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .page-header h1 { /* Gaya judul utama halaman */
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+    }
+
+    .page-header p { /* Gaya subjudul deskripsi halaman */
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary { /* Gaya tombol utama Tambah Verifikasi (oranye) */
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(226, 106, 44, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover { /* Efek hover tombol tambah dengan sedikit terangkat */
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .table-wrap { /* Kartu putih pembungkus tabel data dan footer ringkasan */
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.04);
+    }
+
+    table { /* Gaya dasar tabel log background check */
+      width: 100%;
+      border-collapse: collapse; /* Gabungkan garis batas antarsel */
+      font-size: 13.5px;
+    }
+
+    thead th { /* Gaya sel header kolom tabel */
+      text-align: left;
+      padding: 13px 16px;
+      background: var(--ice);
+      color: var(--navy);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td { /* Gaya sel isi baris data tabel */
+      padding: 14px 16px;
+      border-bottom: 1px solid #ebf4f7;
+      vertical-align: middle; /* Sejajarkan teks di tengah secara vertikal */
+    }
+
+    tbody tr:last-child td { /* Hilangkan garis bawah pada baris terakhir tabel */
+      border-bottom: 0;
+    }
+
+    tbody tr:hover { /* Sorot warna baris tabel saat diarahkan kursor */
+      background: #f7fcfd;
+    }
+
+    .col-id { /* Lebar dan warna khusus kolom nomor urut */
+      width: 50px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .col-actions { /* Lebar dan perataan kanan khusus kolom tombol aksi */
+      width: 140px;
+      text-align: right;
+      white-space: nowrap; /* Cegah tombol Edit dan Hapus bertumpuk ke bawah */
+    }
+
+    .badge { /* Gaya dasar label status (badge) berbentuk pill kecil */
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-type { /* Warna badge kategori jenis verifikasi (teal lembut) */
+      background: #eef7f9;
+      color: #367380;
+      border: 1px solid #cde4ea;
+    }
+
+    .badge-verified { /* Warna badge status Terverifikasi (biru kehijauan cerah) */
+      background: #e3f4f7;
+      color: #246a78;
+      border: 1px solid #b4dfe7;
+    }
+
+    .badge-process { /* Warna badge status Dalam Proses (oranye lembut) */
+      background: #fff4ed;
+      color: #c8561b;
+      border: 1px solid #fbd5c0;
+    }
+
+    .badge-issue { /* Warna badge status Bermasalah (merah lembut) */
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-act { /* Gaya dasar tombol aksi kecil di dalam baris tabel */
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+
+    .btn-act:hover { /* Efek hover tombol aksi Edit */
+      background: var(--ice-light);
+    }
+
+    .btn-del { /* Gaya khusus tombol Hapus bernuansa merah/oranye lembut */
+      color: #c8561b;
+      border-color: #fbd5c0;
+      background: #fff7f3;
+    }
+
+    .btn-del:hover { /* Efek hover tombol Hapus */
+      background: #ffedd5;
+    }
+
+    .table-footer { /* Bagian kaki kartu tabel berisi info modul dan total pemeriksaan */
+      padding: 12px 18px;
+      background: #f7fcfd;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) { /* Aturan tata letak responsif untuk layar tablet/ponsel */
+      .app-body { /* Ubah susunan sidebar dan konten menjadi vertikal */
+        flex-direction: column;
+      }
+
+      .sidebar { /* Sesuaikan lebar sidebar menjadi penuh di atas konten */
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #173b5e;
+        padding: 14px;
+      }
+
+      .main { /* Kurangi padding area kerja pada layar kecil */
+        padding: 20px 16px;
+      }
+    }
+  </style> 
+</head>
+<body> <!-- Awal isi tampilan halaman web -->
+
+  <div class="window-frame"> <!-- Bingkai utama jendela aplikasi -->
+    <div class="window-bar"> <!-- Bilah atas jendela bergaya macOS -->
+      <div class="win-dot" style="background:#ff5f56;"></div> <!-- Titik merah (tutup) -->
+      <div class="win-dot" style="background:#ffbd2e;"></div> <!-- Titik kuning (perkecil) -->
+      <div class="win-dot" style="background:#27c93f;"></div> <!-- Titik hijau (perbesar) -->
+    </div>
+
+    <div class="app-body"> <!-- Wadah utama layout sidebar dan konten -->
+      <aside class="sidebar"> <!-- Panel navigasi samping kiri -->
+        <div class="brand"> <!-- Identitas merek aplikasi -->
+          <div class="brand-mark">T</div> <!-- Logo kotak inisial aplikasi -->
+          <span>TalentHub</span> <!-- Nama sistem aplikasi -->
+        </div>
+        <div class="nav-label">Menu Utama</div> <!-- Tajuk kelompok menu navigasi -->
+        <a href="index.php?modul=kandidat" class="nav-item">👤 Data Kandidat</a> <!-- Menu navigasi menuju modul Data Kandidat -->
+        <a href="index.php?modul=bgcheck" class="nav-item active">🛡️ Background Check</a> <!-- Menu modul Background Check (status aktif) -->
+      </aside>
+
+      <main class="main"> <!-- Area kerja utama tampilan data -->
+        <div class="page-header"> <!-- Header bagian atas konten utama -->
+          <div> <!-- Kelompok judul dan subjudul halaman -->
+            <h1>Background Check</h1> <!-- Judul utama modul Background Check -->
+            <p>Log verifikasi riwayat kerja, ijazah pendidikan, SKCK, dan referensi atasan</p> <!-- Deskripsi singkat isi tabel -->
+          </div>
+          <a href="index.php?modul=bgcheck&screen=add" class="btn-primary">+ Tambah Verifikasi</a> <!-- Tombol tautan menuju form tambah verifikasi baru -->
+        </div>
+
+        <div class="table-wrap"> <!-- Kartu pembungkus tabel data -->
+          <div style="overflow-x:auto;"> <!-- Kontainer scroll horizontal otomatis jika tabel melebar di layar kecil -->
+            <table> <!-- Tabel utama log riwayat background check -->
+              <thead> <!-- Bagian kepala tabel -->
+                <tr> <!-- Baris judul kolom tabel -->
+                  <th class="col-id">No</th> <!-- Kolom 1: Nomor urut -->
+                  <th>Kandidat</th> <!-- Kolom 2: Nama dan posisi kandidat -->
+                  <th>Jenis Verifikasi</th> <!-- Kolom 3: Kategori audit verifikasi -->
+                  <th>Instansi / Kontak</th> <!-- Kolom 4: Nama instansi atau narasumber rujukan -->
+                  <th>Tanggal Cek</th> <!-- Kolom 5: Tanggal dilakukannya pengecekan -->
+                  <th>Hasil</th> <!-- Kolom 6: Status akhir hasil verifikasi -->
+                  <th class="col-actions">Aksi</th> <!-- Kolom 7: Tombol aksi Edit dan Hapus -->
+                </tr>
+              </thead>
+              <tbody> <!-- Bagian isi baris-baris data tabel -->
+                {{TABLE_ROWS}} <!-- Placeholder baris HTML dinamis hasil render PresenterBgCheck -->
+              </tbody>
+            </table> 
+          </div>
+          <div class="table-footer"> <!-- Baris ringkasan di bagian bawah tabel -->
+            <span>Audit Latar Belakang Kandidat</span> <!-- Keterangan nama modul -->
+            <span>Total Pemeriksaan: <strong style="color:var(--navy);">{{TOTAL_DATA}}</strong></span> <!-- Placeholder jumlah total baris pemeriksaan -->
+          </div>
+        </div> 
+      </main> 
+    </div> 
+  </div> 
+</body> 
+</html> 
